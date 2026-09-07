@@ -3,6 +3,7 @@ import type { Project } from "@/types";
 import mdEditorImg from "@/assets/projects/markdown-editor.webp";
 import crokingPasteImg from "@/assets/projects/croking-paste.webp";
 import padelInRioImg from "@/assets/projects/padel-in-rio.webp";
+import pericletaImg from "@/assets/projects/pericleta.webp";
 
 export const projects: Project[] = [
   {
@@ -20,6 +21,14 @@ export const projects: Project[] = [
     techStack: ["react", "vite", "ts", "tailwindcss"],
     url: "https://github.com/Croking09/markdown-editor",
     image: mdEditorImg,
+  },
+  {
+    id: "pericleta-2.0",
+    title: "Pericleta 2.0",
+    description: "Ruleta de equipos aleatorios de League of Legends.",
+    techStack: ["angular", "ts"],
+    url: "https://github.com/Croking09/pericleta-2.0",
+    image: pericletaImg,
   },
   {
     id: "croking-paste",
