@@ -19,12 +19,14 @@ function getTechById(techId: string) {
 
 <div class="bg-navbar-bg rounded-xl overflow-hidden max-w-sm w-full">
   <div class="overflow-hidden">
-    <Image
-      src={image}
-      alt={`Vista previa de ${title}`}
-      class="hover:scale-110 transition-transform duration-300 ease-in-out"
-      loading="eager"
-    />
+    <a href={url} target="_blank" rel="noopener noreferrer">
+      <Image
+        src={image}
+        alt={`Vista previa de ${title}`}
+        class="hover:scale-110 transition-transform duration-300 ease-in-out"
+        loading="eager"
+      />
+    </a>
   </div>
 
   <div class="p-6">

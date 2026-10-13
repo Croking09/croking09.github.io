@@ -4,6 +4,7 @@ import mdEditorImg from "@/assets/projects/markdown-editor.webp";
 import crokingPasteImg from "@/assets/projects/croking-paste.webp";
 import padelInRioImg from "@/assets/projects/padel-in-rio.webp";
 import pericletaImg from "@/assets/projects/pericleta.webp";
+import decagenImg from "@/assets/projects/decagen.webp";
 
 export const projects: Project[] = [
   {
@@ -13,6 +14,14 @@ export const projects: Project[] = [
     techStack: ["nextjs", "supabase", "ts", "tailwindcss"],
     url: "https://github.com/Croking09/padel-in-rio-web/",
     image: padelInRioImg,
+  },
+  {
+    id: "decagen",
+    title: "DeCA-GEN",
+    description: "Herramienta para gestión de cartas de porte digitales.",
+    techStack: ["angular", "firebase", "ts", "css"],
+    url: "https://deca.hernandezmartinez.net",
+    image: decagenImg,
   },
   {
     id: "md-editor",
