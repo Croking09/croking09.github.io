@@ -1,27 +1,23 @@
 ---
-export interface Props {
+import { profile } from "@/data/profile";
+
+interface Props {
   title: string;
   description: string;
-  url?: string;
-  image?: string;
-  keywords?: string;
 }
-const {
-  title,
-  description,
-  url = "croking09.github.io",
-  image = "/preview.png",
-  keywords = "portafolio, desarrollador, frontend, portfolio, developer, backend, fullstack, javier hm, croking, croking09, javier hernandez, javier hernandez martinez",
-} = Astro.props;
+
+const { title, description } = Astro.props;
+const url = new URL(Astro.url.pathname, Astro.site ?? Astro.url);
+const image = new URL("/preview.webp", url);
 ---
 
 <head>
+  <meta charset="UTF-8" />
   <title>{title}</title>
   <meta name="description" content={description} />
-  <meta name="keywords" content={keywords} />
-  <meta name="author" content="Javier Hernández Martínez" />
+  <meta name="author" content={profile.name} />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta charset="UTF-8" />
+  <link rel="canonical" href={url.href} />
 
   <meta
     name="google-site-verification"
@@ -31,17 +27,15 @@ const {
   <meta property="og:type" content="website" />
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
-  <meta property="og:url" content={url} />
-  <meta property="og:image" content={image} />
+  <meta property="og:url" content={url.href} />
+  <meta property="og:image" content={image.href} />
 
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content={title} />
   <meta name="twitter:description" content={description} />
-  <meta name="twitter:image" content={image} />
-
-  <link rel="sitemap" href="/sitemap-index.xml" />
+  <meta name="twitter:image" content={image.href} />
 
   <link rel="icon" sizes="16x16" href="/favicon/favicon16.ico" />
   <link rel="icon" sizes="32x32" href="/favicon/favicon32.ico" />
-  <link rel="icon" sizes="96x96" href="/favicon/favicon96.ico" />
+  <link rel="icon" sizes="96x96" href="/favicon.ico" />
 </head>

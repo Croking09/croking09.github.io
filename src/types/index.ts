@@ -1,34 +1,29 @@
 import type { ImageMetadata } from "astro";
-import type { JSX } from "astro/jsx-runtime";
+import type { Skill } from "@/data/technologies";
 
 export interface NavbarItem {
   id: string;
   label: string;
 }
 
-export type TechnologyCategory = "Frontend" | "Backend" | "Tool";
+export type IconName = `${"devicon" | "logos" | "lobehub"}:${string}`;
 
 export interface Technology {
-  id: string;
   name: string;
-  color: string;
-  logo: string;
-  category: TechnologyCategory;
+  logo: IconName;
 }
 
 export interface Project {
   id: string;
   title: string;
   description: string;
-  techStack: Technology["id"][];
+  techStack: Skill[];
   url: string;
   image: ImageMetadata;
 }
 
-export interface Socials {
-  id: string;
+export interface SocialLink {
   name: string;
-  username: string;
   url: string;
-  logo: string;
+  logo: IconName;
 }

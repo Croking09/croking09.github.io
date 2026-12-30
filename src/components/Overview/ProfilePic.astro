@@ -4,15 +4,17 @@ import { Image } from "astro:assets";
 ---
 
 <div class="relative shrink-0">
-  <Image
-    src={profileImg}
-    alt="Foto de perfil de Javier"
-    class="h-68 w-auto aspect-square rounded-full object-cover shadow-lg border-white border-4 border-solid"
-    loading="eager"
-    fetchpriority="high"
-  />
+  <div class="size-36 md:size-48 overflow-hidden rounded-full border-2 border-white/80">
+    <Image
+      src={profileImg}
+      alt="Foto de perfil de Javier"
+      class="size-full object-cover object-[70%_50%] scale-[2.6] translate-y-[35%]"
+      loading="eager"
+      fetchpriority="high"
+    />
+  </div>
   <div
-    class="absolute bottom-4 right-4 w-12 h-12 rounded-full bg-green-500 border-6 border-bg"
+    class="absolute bottom-2 right-2 size-7 rounded-full bg-green-500 border-6 border-bg"
   >
   </div>
 </div>

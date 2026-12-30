@@ -1,71 +1,54 @@
 ---
 import { Image } from "astro:assets";
-import { Icon } from "astro-icon/components";
+import { iconUrl } from "@/data/icons";
 
 import type { Project } from "@/types";
-import { technologies } from "@/data/technologies";
 
 export interface Props {
   project: Project;
 }
 
 const { project } = Astro.props;
-const { title, description, techStack, url, image } = project;
-
-function getTechById(techId: string) {
-  return technologies.find((tech) => tech.id === techId);
-}
+const { id, title, description, techStack, url, image } = project;
 ---
 
-<div class="bg-navbar-bg rounded-xl overflow-hidden max-w-sm w-full">
+<article id={id} class="bg-[#202020] border border-white/10 rounded-xl overflow-hidden flex flex-col max-w-sm w-full sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)]">
   <div class="overflow-hidden">
     <a href={url} target="_blank" rel="noopener noreferrer">
       <Image
         src={image}
         alt={`Vista previa de ${title}`}
-        class="hover:scale-110 transition-transform duration-300 ease-in-out"
-        loading="eager"
+        class="aspect-video w-full object-cover object-top"
+        loading="lazy"
       />
     </a>
   </div>
 
-  <div class="p-6">
-    <div class="flex flex-row items-center gap-x-3">
-      <h3 class="text-white text-xl font-bold mb-2">
-        <a
-          href={url}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="hover:underline"
-        >
-          {title}
-        </a>
-      </h3>
-    </div>
+  <div class="flex flex-1 flex-col p-5">
+    <h3 class="text-white text-xl font-bold mb-2">
+      <a
+        href={url}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="hover:underline"
+      >
+        {title}
+      </a>
+    </h3>
 
     <p class="text-gray-300 text-sm mb-4">
       {description}
     </p>
 
-    <div class="flex flex-wrap gap-2">
+    <div class="mt-auto flex flex-wrap gap-2">
       {
-        techStack.map((techId) => {
-          const tech = getTechById(techId);
-
-          return (
-            tech && (
-              <div
-                class="flex flex-row gap-x-2 techPill items-center"
-                style={`border-color:${tech.color}; background-color:${tech.color}20`}
-              >
-                <Icon name={tech.logo} class="w-4 h-4" />
-
-                <span>{tech.name}</span>
-              </div>
-            )
-          );
-        })
+        techStack.map(({ name, logo }) => (
+          <span class="flex items-center gap-2 border border-white/15 px-3 py-1 rounded-2xl text-xs font-medium">
+            <img src={iconUrl(logo)} alt="" class="size-4" />
+            {name}
+          </span>
+        ))
       }
     </div>
   </div>
-</div>
+</article>

@@ -1,25 +1,44 @@
 ---
 import "@/styles/global.css";
-import "@fontsource-variable/inter";
+import "@fontsource-variable/inter/index.css";
 
+import { profile } from "@/data/profile";
 import SEO from "@/components/SEO.astro";
 import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
+import ShapeGrid from "@/components/ReactBits/ShapeGrid";
 ---
 
 <!doctype html>
-<html lang="es">
+<html lang="es" class="scroll-pt-24 motion-safe:scroll-smooth">
   <SEO
     title="Javier HM - Desarrollador Full Stack"
-    description="Portafolio de Javier Hernández Martínez, explora mis proyectos y habilidades."
+    description={`Portafolio de ${profile.name}, explora mis proyectos y habilidades.`}
   />
-  <body
-    class="flex flex-col items-center pt-15 lg:pt-8 pb-3 gap-y-15 lg:gap-y-8 px-3"
-  >
+  <body class="pt-5 sm:pt-6">
+    <div aria-hidden="true" class="pointer-events-none fixed inset-0 -z-10">
+      <ShapeGrid
+        client:load
+        shape="square"
+        cellSize={48}
+        direction="none"
+        lineColor="#1a1b1f"
+        hoverColor="#35425a"
+        fillOpacity={0.1}
+        radius={2}
+        trail={0.15}
+        glow={0}
+        fade={0}
+        intro={false}
+        clickCascade={false}
+      />
+    </div>
     <Header />
-    <main class="flex flex-col items-center gap-y-20 animate-slide-in-bottom">
+    <main class="mx-auto flex w-full max-w-6xl flex-col items-center gap-y-20 px-3 pt-9 sm:pt-14">
       <slot />
     </main>
-    <Footer />
+    <div class="mt-16 p-3">
+      <Footer />
+    </div>
   </body>
 </html>

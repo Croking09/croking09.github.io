@@ -1,18 +1,14 @@
-import type { Socials } from "@/types";
+import type { SocialLink } from "@/types";
 
-export const socials: Socials[] = [
+export const socials: SocialLink[] = [
   {
-    id: "mail",
-    name: "Email",
-    username: "javierhm2004@gmail.com",
+    name: "javierhm2004@gmail.com",
     url: "mailto:javierhm2004@gmail.com",
     logo: "logos:google-gmail",
   },
   {
-    id: "gh",
     name: "GitHub",
-    username: "Croking09",
     url: "https://github.com/Croking09",
-    logo: "simple-icons:github",
+    logo: "lobehub:github",
   },
 ];

@@ -1,15 +1,14 @@
 // @ts-check
 import { defineConfig } from "astro/config";
+import react from "@astrojs/react";
 import sitemap from "astro-sitemap";
 
 import tailwindcss from "@tailwindcss/vite";
 
-import icon from "astro-icon";
-
 // https://astro.build/config
 export default defineConfig({
   site: "https://croking09.github.io",
-  integrations: [sitemap(), icon()],
+  integrations: [sitemap(), react()],
   vite: {
     plugins: [tailwindcss()],
   },

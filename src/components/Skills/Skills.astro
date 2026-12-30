@@ -1,11 +1,31 @@
 ---
 import { technologies } from "@/data/technologies";
-import SkillIcon from "./SkillIcon.astro";
+import LogoLoop from "@/components/ReactBits/LogoLoop";
+import { iconUrl } from "@/data/icons";
+
+const skills = Object.values(technologies).map(({ name, logo }) => ({
+  title: name,
+  alt: "",
+  src: iconUrl(logo),
+}));
 ---
 
-<section id="skills" class="flex flex-col items-center gap-y-10 max-w-3xl">
-  <h2 class="title blueunderline inline-block">Habilidades</h2>
-  <div class="flex flex-wrap justify-center gap-x-7 gap-y-10">
-    {technologies.map((item) => <SkillIcon item={item} />)}
+<section id="skills" class="flex w-full max-w-5xl flex-col items-center gap-8">
+  <h2 class="section-title sm:text-4xl">Habilidades</h2>
+  <div class="w-full">
+    <LogoLoop
+      client:visible
+      logos={skills}
+      logoHeight={56}
+      gap={48}
+      speed={48}
+      labels="below"
+      pauseOnHover
+      scaleOnHover
+      draggable
+      fadeOut={false}
+      intro={false}
+      ariaLabel="Tecnologías"
+    />
   </div>
 </section>

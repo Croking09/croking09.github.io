@@ -1,43 +1,11 @@
 ---
-import { navbarItems } from "@/data/navbar.ts";
+import { navbarItems } from "@/data/navbar";
 ---
 
-<nav
-  class="fixed left-1/2 -translate-x-1/2 bg-navbar-bg rounded-full py-3 px-4 text-navbar-text font-bold z-9999"
->
-  <ul class="flex flex-row gap-x-3 items-center justifiy-center">
-    {
-      navbarItems.map((item) => (
-        <li class="hover:text-gray-300">
-          <a href={`#${item.id}`}>{item.label}</a>
-        </li>
-      ))
-    }
+<nav aria-label="Principal" class="pointer-events-auto rounded-full border border-white/10 bg-navbar-bg px-4 sm:px-6">
+  <ul class="flex flex-wrap items-center justify-center gap-x-4 sm:gap-x-7 text-sm sm:text-base font-medium text-navbar-text">
+    {navbarItems.map(({ id, label }) => (
+      <li><a class="block py-3 hover:text-white focus-visible:text-white" href={`#${id}`}>{label}</a></li>
+    ))}
   </ul>
 </nav>
-
-<script>
-  document.addEventListener("DOMContentLoaded", () => {
-    const sections = document.querySelectorAll("section[id]");
-    const navLinks = document.querySelectorAll("nav ul li a");
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            navLinks.forEach((link) => link.classList.remove("active"));
-            const activeLink = document.querySelector(
-              `nav ul li a[href="#${entry.target.id}"]`
-            );
-            if (activeLink) activeLink.classList.add("active");
-          }
-        });
-      },
-      {
-        threshold: 0.8,
-      }
-    );
-
-    sections.forEach((section) => observer.observe(section));
-  });
-</script>

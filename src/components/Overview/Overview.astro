@@ -1,4 +1,6 @@
 ---
+import { profile } from "@/data/profile";
+import { timeline } from "@/data/timeline";
 import ProfilePic from "./ProfilePic.astro";
 import SocialPill from "./SocialPill.astro";
 import { socials } from "@/data/socials";
@@ -6,67 +8,54 @@ import { socials } from "@/data/socials";
 
 <section
   id="overview"
-  class="flex flex-col gap-y-10 items-center justify-center max-w-3xl"
+  class="flex flex-col gap-y-16 items-center justify-center max-w-3xl"
 >
-  <article class="flex flex-col lg:flex-row items-center gap-x-5">
+  <article class="flex flex-col md:flex-row items-center gap-6 md:gap-10">
     <ProfilePic />
 
-    <div class="text-center px-2">
-      <h2 class="title blueunderline pt-2 inline-block">Sobre mí</h2>
-      <p class="font-medium text-lg text-pretty pt-3">
-        Soy <strong>Javier Hernández Martínez</strong>, ingeniero de software y
-        desarrollador Full Stack.<br />Titulado en Ingeniería Informática en la <a
-          href="https://udc.es/"
+    <div class="text-center md:text-left px-2">
+      <h1 class="text-4xl sm:text-[2.4rem] sm:leading-tight font-semibold tracking-tight text-balance">
+        {profile.name}
+      </h1>
+      <p class="mt-3 text-lg sm:text-xl text-zinc-200 text-balance">
+        {profile.role}
+      </p>
+      <p class="mt-2 text-zinc-400 text-pretty">
+        Graduado en Ingeniería Informática por la <a
+          href={profile.university.url}
           target="_blank"
           rel="noopener noreferrer"
-          class="text-udc underline visited:text-udc">Universidad de A Coruña</a
+          class="text-udc underline underline-offset-4 visited:text-udc">{profile.university.name}</a
         >.
       </p>
 
       <section
-        class="flex flex-row items-center justify-center lg:justify-end gap-x-7 pt-3"
+        class="flex flex-row items-center justify-center md:justify-start flex-wrap gap-3 pt-5"
       >
         {socials.map((item) => <SocialPill social={item} />)}
       </section>
     </div>
   </article>
 
-  <article class="flex flex-col items-center">
-    <h2 class="subtitle blueunderline inline-block">Cronología</h2>
-    <ul>
-      <li class="overviewli">
-        <span class="overviewyear">Hoy</span>
-        <span>Sigo aprendiendo y desarrollando nuevas aplicaciones.</span>
-      </li>
-
-      <li class="overviewli">
-        <span class="overviewyear">2026</span>
-        <span
-          >Mi primera aproximación al mundo laboral es gracias a las prácticas
-          de la carrera de la mano de <a
-            href="https://odeene.es/inicio"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="text-[#315959] visited:text-[#315959] underline">Odeene</a
-          >.</span
-        >
-      </li>
-
-      <li class="overviewli">
-        <span class="overviewyear">2025</span>
-        <span
-          >Empecé a aprender sobre desarrollo de software y a especializarme.
-          Aprendí manejo de BD, Frontend y muchos más conceptos importantes.</span
-        >
-      </li>
-
-      <li class="overviewli">
-        <span class="overviewyear">2022</span>
-        <span
-          >Comencé en el mundo de la informática. Aprendiendo C, Java, Python y
-          lo básico de la programación.</span
-        >
-      </li>
+  <article class="flex flex-col items-center max-w-3xl">
+    <h2 class="section-title">Cronología</h2>
+    <ul class="mt-8 space-y-7">
+      {timeline.map(({ year, description, link }) => (
+        <li class="flex items-baseline gap-4 sm:gap-8 text-zinc-200 text-[17px] sm:text-xl leading-relaxed">
+          <span class="shrink-0 w-12 sm:w-16 sm:text-2xl font-semibold text-blue-400 tabular-nums">{year}</span>
+          <span>
+            {description}
+            {link && (
+              <>{' '}<a
+                href={link.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-teal-300 underline"
+              >{link.name}</a>.</>
+            )}
+          </span>
+        </li>
+      ))}
     </ul>
   </article>
 </section>
